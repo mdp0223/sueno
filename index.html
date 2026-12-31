@@ -4383,6 +4383,9 @@ var zo=document.createElement("canvas");zo.width=1024;zo.height=360;var Tc=new D
           }
         }
       ],
+      onAutoPause: () => {
+        if (_t === 'jugando') H0();
+      },
       onRestart: () => {
         xrKit.menu?.close?.();
         xr.restart?.();
@@ -4458,7 +4461,7 @@ var zo=document.createElement("canvas");zo.width=1024;zo.height=360;var Tc=new D
         rig.position.y += tmpLook.y * 2.2 * dt;
       }
 
-      return Boolean(xrKit.menu?.isOpen);
+      return Boolean(kitState?.paused || kitState?.systemPaused || xrKit.menu?.isOpen);
     };
 
     if (api) {
